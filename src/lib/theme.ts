@@ -31,6 +31,12 @@ export const palette = {
   axisX: "#e55b6a",
   axisY: "#7cdb8a",
   axisZ: "#5b92e5",
+
+  // Semantic aliases (used by Picard–Lindelöf scene)
+  iterate: "#ffd866", // newest Picard iterate φ_k
+  iterateOld: "#5b92e5", // earliest iterates fade toward this
+  slopeField: "#3a4252",
+  region: "#e6e8eb", // rectangle R, cone, t₀ ± h markers
 } as const;
 
 export const lineWidths = {

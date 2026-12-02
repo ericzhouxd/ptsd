@@ -1,0 +1,37 @@
+Let $f$ be continuous on the rectangle
+
+$$
+R = [t_0 - a,\, t_0 + a] \times [y_0 - b,\, y_0 + b],
+$$
+
+bounded there by $|f| \le M$, and **Lipschitz in $y$**:
+
+$$
+|f(t, y) - f(t, z)| \le L\,|y - z| \qquad \text{for all } (t, y), (t, z) \in R.
+$$
+
+Set $h = \min(a,\, b/M)$ (with $b/0 = \infty$) and $I = [t_0 - h,\, t_0 + h]$. Then the initial value problem
+
+$$
+y'(t) = f(t, y(t)), \qquad y(t_0) = y_0
+$$
+
+has **exactly one** solution on $I$ — that is, exactly one $C^1$ function on $I$
+whose graph stays in $R$.
+
+The engine is the **Picard operator**
+
+$$
+(T\varphi)(t) = y_0 + \int_{t_0}^{t} f(s, \varphi(s))\,ds.
+$$
+
+A function solves the problem exactly when it is a fixed point, $\varphi = T\varphi$.
+Start from the constant guess $\varphi_0 \equiv y_0$ and keep applying $T$: the
+**Picard iterates** $\varphi_{k+1} = T\varphi_k$ converge to the solution.
+
+In the scene, the short gray strokes are the slope field of $f$, the white box is
+$R$, and the faint wedge is the cone $|y - y_0| \le M\,|t - t_0|$ that every
+iterate stays inside. The dashed curve is the true solution. Iterate $\varphi_j$
+sits at depth $-j$: orbit the camera and watch the stack of curves pile onto a
+single one. Outside $I$ (dimmed) the theorem promises nothing — try $y' = y^2$,
+whose solution blows up at $t = 1$.
