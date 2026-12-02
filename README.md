@@ -9,10 +9,11 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-## What's here (v1)
+## What's here
 
 - **Homepage** (`/`) — flat list of theorems
 - **Rank-Nullity Theorem** (`/theorems/rank-nullity`) — the first entry. A live scene of `T: ℝⁿ → ℝᵐ` (for n, m ∈ {2, 3}) with the null space and column space morphing in real time as you edit the matrix M. Drag to rotate, scroll to zoom.
+- **Picard–Lindelöf Theorem** (`/theorems/picard-lindelof`) — existence and uniqueness for `y′ = f(t, y)`, proved via the Banach fixed-point theorem. The scene draws the slope field, the rectangle R and the cone the proof lives in, and the Picard iterates φ₀, φ₁, … stacked in depth so you can orbit around them as they converge. Pick a preset or type your own `f(t, y)`.
 
 The page has three modes — **Statement / Scene / Proof** — switched via the side-nav on the right edge. Nothing scrolls; switching is instant and clean.
 

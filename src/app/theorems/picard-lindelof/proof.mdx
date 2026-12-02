@@ -1,0 +1,70 @@
+We show that $T$ is a contraction on a complete metric space and apply the
+**Banach fixed-point theorem**. Increasing $L$ if necessary, assume $L > 0$.
+
+**Step 1: the integral equation.** If $y$ is a $C^1$ solution on $I$ with graph in
+$R$, integrating $y' = f(t, y)$ from $t_0$ gives $y = Ty$. Conversely, if
+$\varphi$ is continuous on $I$ with graph in $R$ and $\varphi = T\varphi$, the
+integrand $s \mapsto f(s, \varphi(s))$ is continuous, so by the fundamental theorem
+of calculus $\varphi$ is $C^1$ with $\varphi' = f(t, \varphi)$ and
+$\varphi(t_0) = y_0$. So solutions are exactly the fixed points of $T$ among
+continuous functions with graph in $R$.
+
+**Step 2: the space.** Put $\lambda = 2L$ and use the weighted (Bielecki) norm
+
+$$
+\|\varphi\|_\lambda = \sup_{t \in I}\, e^{-\lambda |t - t_0|}\, |\varphi(t)|.
+$$
+
+Since $e^{-\lambda h}\,\|\varphi\|_\infty \le \|\varphi\|_\lambda \le \|\varphi\|_\infty$,
+this norm is equivalent to the sup norm, so $C(I)$ is complete under it. Let
+
+$$
+X = \{\varphi \in C(I) : |\varphi(t) - y_0| \le b \text{ for all } t \in I\},
+$$
+
+the continuous functions whose graph lies in $R$. A pointwise bound survives
+uniform limits, so $X$ is closed, hence a complete metric space; it contains
+$\varphi_0 \equiv y_0$.
+
+**Step 3: $T$ maps $X$ into $X$.** For $\varphi \in X$, $T\varphi$ is continuous and
+
+$$
+|T\varphi(t) - y_0| = \left| \int_{t_0}^{t} f(s, \varphi(s))\,ds \right| \le M\,|t - t_0| \le Mh \le b.
+$$
+
+This is where $h \le b/M$ is needed: $T\varphi$ lands in the cone, hence in $R$.
+
+**Step 4: $T$ is a contraction.** For $\varphi, \psi \in X$ we have
+$|\varphi(s) - \psi(s)| \le e^{\lambda |s - t_0|}\,\|\varphi - \psi\|_\lambda$, so for $t \in I$
+
+$$
+|T\varphi(t) - T\psi(t)|
+\le \left| \int_{t_0}^{t} L\,|\varphi(s) - \psi(s)|\,ds \right|
+\le L\,\|\varphi - \psi\|_\lambda \left| \int_{t_0}^{t} e^{\lambda |s - t_0|}\,ds \right|
+= \frac{L}{\lambda}\left(e^{\lambda |t - t_0|} - 1\right) \|\varphi - \psi\|_\lambda.
+$$
+
+Multiply by $e^{-\lambda |t - t_0|}$ and take the supremum over $t \in I$:
+
+$$
+\|T\varphi - T\psi\|_\lambda \le \frac{L}{\lambda}\,\|\varphi - \psi\|_\lambda = \tfrac{1}{2}\,\|\varphi - \psi\|_\lambda.
+$$
+
+The exponential weight absorbs the growth of the integral, so there is no need to
+shrink $h$ below $1/L$.
+
+**Conclusion.** By the Banach fixed-point theorem, $T$ has a unique fixed point
+$\varphi^* \in X$, and the iterates $\varphi_k = T^k \varphi_0$ converge to it:
+
+$$
+\|\varphi_k - \varphi^*\|_\lambda \le \frac{(1/2)^k}{1 - 1/2}\,\|\varphi_1 - \varphi_0\|_\lambda = 2^{1-k}\,\|\varphi_1 - \varphi_0\|_\lambda.
+$$
+
+By the equivalence of norms this convergence is uniform on $I$. By Step 1,
+$\varphi^*$ solves the initial value problem. Any other solution on $I$ has its graph
+in $R$, so it lies in $X$ and is a fixed point of $T$; by uniqueness it equals
+$\varphi^*$. $\blacksquare$
+
+The bar strip in the scene's control panel plots
+$d_j = \|\varphi_j - \varphi_{j-1}\|_\lambda$ on $I$, on a log scale. Step 4 says
+$d_{j+1} \le \tfrac12\, d_j$, so the bars step down by at least $\log 2$ each time.

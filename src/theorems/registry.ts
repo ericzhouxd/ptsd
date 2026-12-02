@@ -28,4 +28,10 @@ export const theorems: TheoremEntry[] = [
     blurb: "For T: ℝⁿ → ℝᵐ,  dim ker T + dim im T = n.",
     status: "ready",
   },
+  {
+    slug: "picard-lindelof",
+    title: "Picard–Lindelöf Theorem",
+    blurb: "If f is Lipschitz in y, then y′ = f(t, y), y(t₀) = y₀ has a unique local solution.",
+    status: "ready",
+  },
 ];
